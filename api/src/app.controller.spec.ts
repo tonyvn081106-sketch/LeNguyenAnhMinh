@@ -1,6 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
 
 describe('AppController', () => {
   let appController: AppController;
@@ -8,15 +7,27 @@ describe('AppController', () => {
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
       controllers: [AppController],
-      providers: [AppService],
     }).compile();
 
     appController = app.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('register', () => {
+    it('should return register success message', async () => {
+      await expect(
+        appController.register({
+          name: 'Test User',
+          phone: '0123456789',
+          dob: '2000-01-01',
+          gender: 'male',
+          email: 'test@example.com',
+          password: 'password123',
+          confirmPassword: 'password123',
+        }),
+      ).resolves.toEqual({
+        success: true,
+        message: 'Đăng ký thành công!',
+      });
     });
   });
 });
